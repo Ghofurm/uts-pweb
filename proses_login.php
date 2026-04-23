@@ -1,30 +1,31 @@
 <?php
-// Mengambil data yang dikrim dari form login.php
+include 'koneksi.php';
+
+// Mengambil data yang dikirim dari form login.php
 $user_input = $_POST['username'];
 $pass_input = $_POST['password'];
 
-// Data loginyang benar (Simulasi data dari database)
-$username_benar = "admin";
-$password_benar = "1234";
+// Query User
+$query = mysqli_query($koneksi, "SELECT * FROM users WHERE username='$user_input'");
+$data  = mysqli_fetch_array($query);
 
-// Validasi
-if ($user_input == $username_benar && $pass_input == $password_benar) {
-    // Jika benar, arahkan ke halaman dashboard
-    echo "<h1>Login Berhasil!</h1>";
-    echo "<p>Selamat datang, " . htmlspecialchars($user_input) . ".</p>";
-    echo "<a href='login.php'>Logout</a>";
-} else {
-    // Tentukan pesan kesalahan yang spesifik
-    if ($user_input != $username_benar && $pass_input != $password_benar) {
-        $error_type = "keduanya_salah";
-    } elseif ($user_input != $username_benar) {
-        $error_type = "username_salah";
+if ($data) {
+    // Verifikasi Password Hashed
+    if (password_verify($pass_input, $data['password'])) {
+        // Jika benar, arahkan ke halaman dashboard (Simulasi)
+        echo "<h1>Login Berhasil!</h1>";
+        echo "<p>Selamat datang, " . htmlspecialchars($data['username']) . ".</p>";
+        echo "<a href='login.php'>Logout</a>";
     } else {
-        $error_type = "password_salah";
+        // Password salah
+        header("Location: login.php?pesan=password_salah");
+        exit();
     }
-   
-    // Jika salah, kembalikan ke halaman login dengan pesan error via GET
-    header("Location: login.php?pesan=" . $error_type);
+} else {
+    // Username tidak ditemukan
+    header("Location: login.php?pesan=username_salah");
     exit();
 }
+
+mysqli_close($koneksi);
 ?>
