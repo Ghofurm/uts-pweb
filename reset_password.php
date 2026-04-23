@@ -1,14 +1,26 @@
-<?php
 include 'koneksi.php';
 
-$username = $_GET['username'] ?? '';
+$token = $_GET['token'] ?? '';
 
-// Verifikasi user ada
-$query = mysqli_query($koneksi, "SELECT * FROM users WHERE username='$username'");
-if (mysqli_num_rows($query) == 0) {
-    header("Location: lupa_password.php?pesan=user_tidak_ada");
+if (empty($token)) {
+    header("Location: lupa_password.php");
     exit();
 }
+
+// Verifikasi token ada di database menggunakan Prepared Statement
+$stmt = mysqli_prepare($koneksi, "SELECT username FROM users WHERE reset_token=?");
+mysqli_stmt_bind_param($stmt, "s", $token);
+mysqli_stmt_execute($stmt);
+$result = mysqli_stmt_get_result($stmt);
+$data = mysqli_fetch_array($result);
+
+if (!$data) {
+    echo "<h1>Token Tidak Valid atau Kadaluarsa</h1>";
+    echo "<a href='lupa_password.php'>Kembali</a>";
+    exit();
+}
+
+$username = $data['username'];
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -70,7 +82,7 @@ if (mysqli_num_rows($query) == 0) {
         ?>
 
         <form action="proses_reset_password.php" method="POST">
-            <input type="hidden" name="username" value="<?php echo htmlspecialchars($username); ?>">
+            <input type="hidden" name="token" value="<?php echo htmlspecialchars($token); ?>">
             
             <label>Password Baru</label>
             <input type="password" name="password" placeholder="Masukkan password baru" required>
