@@ -12,6 +12,17 @@ if ($password !== $konfirmasi_password) {
     exit();
 }
 
+// Validasi Panjang Karakter
+if (strlen($username) > 50) {
+    header("Location: register.php?pesan=username_kepanjangan");
+    exit();
+}
+
+if (strlen($email) > 100) {
+    header("Location: register.php?pesan=email_kepanjangan");
+    exit();
+}
+
 // Cek Username/Email sudah ada
 $cek = mysqli_query($koneksi, "SELECT * FROM users WHERE username='$username' OR email='$email'");
 if (mysqli_num_rows($cek) > 0) {
