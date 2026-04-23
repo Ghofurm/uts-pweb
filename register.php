@@ -72,16 +72,20 @@
                 echo '<p class="error">Username atau Email sudah terdaftar!</p>';
             } elseif ($pesan == 'gagal') {
                 echo '<p class="error">Terjadi kesalahan, coba lagi.</p>';
+            } elseif ($pesan == 'username_kepanjangan') {
+                echo '<p class="error">Username maksimal 50 karakter!</p>';
+            } elseif ($pesan == 'email_kepanjangan') {
+                echo '<p class="error">Email maksimal 100 karakter!</p>';
             }
         }
         ?>
 
         <form action="proses_register.php" method="POST">
             <label>Username</label>
-            <input type="text" name="username" placeholder="Masukkan username" required>
+            <input type="text" name="username" placeholder="Masukkan username" maxlength="50" required>
             
             <label>Email</label>
-            <input type="email" name="email" placeholder="Masukkan email" required>
+            <input type="email" name="email" placeholder="Masukkan email" maxlength="100" required>
             
             <label>Password</label>
             <input type="password" name="password" placeholder="Masukkan password" required>
