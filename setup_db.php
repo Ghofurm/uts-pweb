@@ -35,5 +35,16 @@ if (mysqli_query($conn, $sql)) {
     echo "Error creating table: " . mysqli_error($conn) . "<br>";
 }
 
+// Migrasi Database: Tambahkan kolom reset_token jika belum ada
+$check_column = mysqli_query($conn, "SHOW COLUMNS FROM users LIKE 'reset_token'");
+if (mysqli_num_rows($check_column) == 0) {
+    $alter_sql = "ALTER TABLE users ADD COLUMN reset_token VARCHAR(100) NULL";
+    if (mysqli_query($conn, $alter_sql)) {
+        echo "Kolom reset_token berhasil ditambahkan ke tabel users.<br>";
+    } else {
+        echo "Error menambahkan kolom: " . mysqli_error($conn) . "<br>";
+    }
+}
+
 mysqli_close($conn);
 ?>
