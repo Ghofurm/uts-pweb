@@ -1,3 +1,4 @@
+<?php
 include 'koneksi.php';
 
 $token = $_POST['token'];
