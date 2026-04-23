@@ -5,9 +5,12 @@ include 'koneksi.php';
 $user_input = $_POST['username'];
 $pass_input = $_POST['password'];
 
-// Query User
-$query = mysqli_query($koneksi, "SELECT * FROM users WHERE username='$user_input'");
-$data  = mysqli_fetch_array($query);
+// Query User menggunakan Prepared Statement
+$stmt = mysqli_prepare($koneksi, "SELECT * FROM users WHERE username=?");
+mysqli_stmt_bind_param($stmt, "s", $user_input);
+mysqli_stmt_execute($stmt);
+$result = mysqli_stmt_get_result($stmt);
+$data = mysqli_fetch_array($result);
 
 if ($data) {
     // Verifikasi Password Hashed

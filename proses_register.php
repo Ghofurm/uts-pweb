@@ -23,8 +23,12 @@ if (strlen($email) > 100) {
     exit();
 }
 
-// Cek Username/Email sudah ada
-$cek = mysqli_query($koneksi, "SELECT * FROM users WHERE username='$username' OR email='$email'");
+// Cek Username/Email sudah ada menggunakan Prepared Statement
+$stmt_cek = mysqli_prepare($koneksi, "SELECT * FROM users WHERE username=? OR email=?");
+mysqli_stmt_bind_param($stmt_cek, "ss", $username, $email);
+mysqli_stmt_execute($stmt_cek);
+$cek = mysqli_stmt_get_result($stmt_cek);
+
 if (mysqli_num_rows($cek) > 0) {
     header("Location: register.php?pesan=username_ada");
     exit();
@@ -33,10 +37,11 @@ if (mysqli_num_rows($cek) > 0) {
 // Hash Password
 $password_hashed = password_hash($password, PASSWORD_DEFAULT);
 
-// Simpan ke Database
-$query = "INSERT INTO users (username, email, password) VALUES ('$username', '$email', '$password_hashed')";
+// Simpan ke Database menggunakan Prepared Statement
+$stmt_insert = mysqli_prepare($koneksi, "INSERT INTO users (username, email, password) VALUES (?, ?, ?)");
+mysqli_stmt_bind_param($stmt_insert, "sss", $username, $email, $password_hashed);
 
-if (mysqli_query($koneksi, $query)) {
+if (mysqli_stmt_execute($stmt_insert)) {
     header("Location: login.php?pesan=registrasi_berhasil");
 } else {
     header("Location: register.php?pesan=gagal");

@@ -66,7 +66,7 @@
         }
         ?>
 
-        <form action="reset_password.php" method="GET">
+        <form action="proses_lupa_password.php" method="POST">
             <label>Username</label>
             <input type="text" name="username" placeholder="Masukkan username" required>
             <button type="submit">Lanjut</button>
