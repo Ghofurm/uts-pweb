@@ -59,6 +59,10 @@
                 echo '<p class="error">Password Salah!</p>';
             } elseif ($pesan == 'keduanya_salah') {
                 echo '<p class="error">Username dan Password Salah!</p>';
+            } elseif ($pesan == 'registrasi_berhasil') {
+                echo '<p class="success" style="color: green;">Registrasi Berhasil! Silakan Login.</p>';
+            } elseif ($pesan == 'reset_berhasil') {
+                echo '<p class="success" style="color: green;">Password berhasil diubah!</p>';
             }
         }
         ?>
@@ -70,6 +74,11 @@
             <input type="password" name="password" placeholder="Masukkan password" required>
             <button type="submit">Masuk</button>
         </form>
+
+        <div style="margin-top: 15px; text-align: center; font-size: 0.9em;">
+            <a href="register.php" style="color: #28a745; text-decoration: none;">Daftar Akun Baru</a> | 
+            <a href="lupa_password.php" style="color: #dc3545; text-decoration: none;">Lupa Password?</a>
+        </div>
 
     </div>
 </body>
